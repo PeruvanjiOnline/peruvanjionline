@@ -172,7 +172,7 @@
   .btn.ghost{background:transparent; border:1.5px solid var(--rust); color:var(--rust);}
   .btn.ghost:hover{background:var(--rust); color:#fff;}
 
-  #eventsList{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:18px;}
+  #eventsList{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,380px)); gap:18px; justify-content:start;}
   .event-card{
     background:#fff; border-radius:var(--radius); overflow:hidden; border:1px solid var(--parchment-dim);
     box-shadow:0 2px 10px rgba(31,59,44,.06);
@@ -452,8 +452,14 @@
      ============================================================ -->
 <script>
   const EVENTS = [
-    // Example — edit or remove this, then add real events the same way:
-    // { date:"2026-09-05", title:"ഓണാഘോഷം 2026", venue:"പെരുവഞ്ഞി സാംസ്കാരിക നിലയം", time:"വൈകു: 4 മണി", note:"എല്ലാവരെയും സ്വാഗതം ചെയ്യുന്നു." }
+    {
+      date: "2026-08-27",
+      title: "ഓണാഘോഷം - 2026",
+      venue: "പെരുവഞ്ഞി വായനശാലയ്ക്കു സമീപം",
+      time: "രാവിലെ 9 മണി മുതൽ",
+      note: "പെരുവഞ്ഞിയിലെ പൊതുപ്രവർത്തകരുടെ നേതൃത്വത്തിൽ ഓണാഘോഷം സംഘടിപ്പിക്കുന്നു. ഓണസദ്യ, കലാപരിപാടികൾ, മത്സരങ്ങൾ എന്നിവ ഉണ്ടായിരിക്കും.\n\nഉദ്ഘാടനം: ശ്രീ. കെ.വി. കുഞ്ഞിരാമൻ (ചെയർമാൻ, വികസനകാര്യ സ്റ്റാൻഡിങ് കമ്മിറ്റി, ശ്രീകണ്ഠപുരം മുനിസിപ്പാലിറ്റി)\nഅധ്യക്ഷ: ശ്രീമതി മിനി സജീവൻ (മുൻ കൗൺസിലർ, ശ്രീകണ്ഠപുരം മുനിസിപ്പാലിറ്റി)\nആശംസകൾ: ശ്രീമതി പി.വി. ശോഭന (മുൻ പഞ്ചായത്ത് പ്രസിഡന്റ്, ശ്രീകണ്ഠപുരം ഗ്രാമപഞ്ചായത്ത്), ശ്രീ. വി. ഷിജിത്ത് (മുൻ കൗൺസിലർ, ശ്രീകണ്ഠപുരം മുനിസിപ്പാലിറ്റി)\n\nഎല്ലാ നാട്ടുകാരുടെയും സഹകരണവും സാന്നിധ്യവും അഭ്യർത്ഥിക്കുന്നു. പങ്കെടുക്കുക.. വിജയിപ്പിക്കുക..\n\nകൺവീനർ: സജീവൻ ഒതയോത്ത് (9526219947)\nചെയർമാൻ: കെ. ഗംഗാധരൻ (9747106075)\nജോയിന്റ് കൺവീനർ: ജിനുമോൻ (8075973345)\nവൈസ് ചെയർമാൻ: Ratheesh CC (9526188059)"
+    }
+    // Add more events the same way — copy the block above, edit the fields, add a comma between entries.
   ];
 
   const MONTHS_ML = ["ജനു","ഫെബ്ரു","മാർച്ച്","ഏപ്രി","മെയ്","ജൂൺ","ജൂലൈ","ഓഗ","സെപ്റ്റ","ഒക്ടോ","നവം","ഡിസം"];
@@ -477,7 +483,7 @@
         <div class="event-body">
           <h3>${escapeHtml(ev.title||"")}</h3>
           <div class="meta">${escapeHtml(ev.venue||"")}${ev.time? " · "+escapeHtml(ev.time):""}</div>
-          ${ev.note? `<p>${escapeHtml(ev.note)}</p>` : ""}
+          ${ev.note? `<p style="white-space:pre-line;">${escapeHtml(ev.note)}</p>` : ""}
         </div>`;
       list.appendChild(card);
     });
